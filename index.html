@@ -3,335 +3,240 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Undefined Behaviour | System Portal</title>
-    
-    <!-- Meta Tags for Social Sharing -->
-    <meta property="og:title" content="Undefined Behaviour | System Architect">
-    <meta property="og:description" content="I write code to bring order. I ride to find chaos.">
-    <meta property="og:type" content="website">
-    
-    <script src="https://cdn.tailwindcss.com"></script>
+    <title>undefined behaviour | return zero</title>
+    <meta property="og:title" content="undefined behaviour | return zero">
+    <meta property="og:description" content="Systems Architect in the Himalayas. When the code compiles, I ride.">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;700&display=swap');
-        
         :root {
-            --primary: #CCFF00;
-            --bg: #050505;
-            --terminal-gray: #1a1a1a;
-            --text-dim: #888;
+            --bg: #040405;
+            --surface: #090A0C;
+            --surface-hover: #0E1014;
+            --border-dim: #1C2026;
+            --border-hover: #7D8590;
+            --slate: #4A5058;
+            --ash: #7D8590;
+            --titanium: #B8C0CC;
+            --bright: #D0D7DE;
         }
-
+        * { box-sizing: border-box; margin: 0; padding: 0; }
         body {
-            font-family: 'JetBrains Mono', monospace;
+            font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
             background-color: var(--bg);
-            color: #e0e0e0;
-            overflow-x: hidden;
-            user-select: none; /* Disables text highlighting */
-            -webkit-user-select: none;
-        }
-
-        /* CRT Effects */
-        .crt::before {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
-                        linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
-            z-index: 999;
-            background-size: 100% 3px, 3px 100%;
-            pointer-events: none;
-        }
-
-        .crt::after {
-            content: " ";
-            display: block;
-            position: fixed;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: rgba(18, 16, 16, 0.1);
-            opacity: 0;
-            z-index: 999;
-            pointer-events: none;
-            animation: flicker 0.15s infinite;
-        }
-
-        @keyframes flicker {
-            0% { opacity: 0.27861; }
-            5% { opacity: 0.34769; }
-            10% { opacity: 0.23604; }
-            15% { opacity: 0.90626; }
-            20% { opacity: 0.18128; }
-            25% { opacity: 0.83891; }
-            30% { opacity: 0.65583; }
-            35% { opacity: 0.57807; }
-            40% { opacity: 0.26559; }
-            45% { opacity: 0.84693; }
-            50% { opacity: 0.96019; }
-            55% { opacity: 0.08594; }
-            60% { opacity: 0.20313; }
-            65% { opacity: 0.71988; }
-            70% { opacity: 0.53455; }
-            75% { opacity: 0.37288; }
-            80% { opacity: 0.71428; }
-            85% { opacity: 0.70419; }
-            90% { opacity: 0.7003; }
-            95% { opacity: 0.36108; }
-            100% { opacity: 0.24387; }
-        }
-
-        .terminal-btn {
-            border: 1px solid #333;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .terminal-btn:hover {
-            border-color: var(--primary);
-            background: rgba(204, 255, 0, 0.05);
-            transform: scale(1.02);
-        }
-
-        .terminal-btn::before {
-            content: '';
-            position: absolute;
-            top: 0; left: -100%;
-            width: 100%; height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(204, 255, 0, 0.1), transparent);
-            transition: 0.5s;
-        }
-
-        .terminal-btn:hover::before {
-            left: 100%;
-        }
-
-        .boot-line {
-            opacity: 0;
-            transform: translateY(10px);
-            animation: fadeIn 0.3s forwards;
-        }
-
-        @keyframes fadeIn {
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        #boot-screen {
-            background: #000;
-            z-index: 1000;
+            color: var(--titanium);
+            min-height: 100vh;
             display: flex;
             flex-direction: column;
-            justify-content: flex-start;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 1.5rem;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.22) 50%);
+            background-size: 100% 3px;
+            z-index: 50;
+            pointer-events: none;
+        }
+        #boot-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 100;
             padding: 2rem;
-            font-size: 0.85rem;
+            font-size: 0.8rem;
+            transition: opacity 0.4s ease;
         }
-
-        .system-clock {
-            color: var(--primary);
-            font-weight: bold;
+        #boot-log { max-width: 42rem; display: flex; flex-direction: column; gap: 0.4rem; }
+        .boot-line { opacity: 0; transform: translateY(4px); animation: fadeIn 0.25s forwards; }
+        @keyframes fadeIn { to { opacity: 1; transform: translateY(0); } }
+        #main-ui { display: none; width: 100%; max-width: 28rem; flex-direction: column; align-items: center; }
+        header { width: 100%; text-align: center; margin-bottom: 2.5rem; }
+        .avatar-circle {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 5rem;
+            height: 5rem;
+            border-radius: 50%;
+            border: 1px solid #262B33;
+            background: var(--bg);
+            margin-bottom: 1.25rem;
+            font-size: 1.5rem;
+            font-weight: 700;
         }
+        .status-dot {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 0.65rem;
+            height: 0.65rem;
+            border-radius: 50%;
+            background: var(--ash);
+            border: 2px solid var(--bg);
+        }
+        h1 { font-size: 1.25rem; font-weight: 700; color: var(--bright); margin-bottom: 0.35rem; }
+        .subtitle { font-size: 0.75rem; color: var(--ash); margin-bottom: 1rem; }
+        .telemetry-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.3rem 0.75rem;
+            border: 1px solid var(--border-dim);
+            background: var(--surface);
+            border-radius: 2px;
+            font-size: 0.65rem;
+            color: var(--ash);
+            letter-spacing: 0.08em;
+        }
+        .pulse-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--titanium); animation: pulse 2s infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .links-stack { width: 100%; display: flex; flex-direction: column; gap: 0.85rem; }
+        .section-label { display: flex; justify-content: space-between; font-size: 0.65rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.1em; padding: 0.75rem 0.25rem 0; }
+        .section-label:first-child { padding-top: 0; }
+        .card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding: 1rem;
+            background: var(--surface);
+            border: 1px solid var(--border-dim);
+            border-radius: 2px;
+            text-decoration: none;
+            color: inherit;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+        .card:hover { border-color: var(--border-hover); background: var(--surface-hover); transform: translateY(-1px); }
+        .card-meta { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.35rem; }
+        .badge-solid { background: var(--border-dim); color: var(--titanium); font-size: 0.58rem; font-weight: 600; padding: 0.15rem 0.4rem; }
+        .badge-outline { border: 1px solid #262B33; color: var(--ash); font-size: 0.58rem; font-weight: 600; padding: 0.12rem 0.4rem; }
+        .path-hint { font-size: 0.68rem; color: var(--slate); }
+        .micro-label { display: block; font-size: 0.62rem; color: var(--slate); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; }
+        .card-title { font-size: 0.95rem; font-weight: 700; color: var(--bright); }
+        .card-title-sm { font-size: 0.85rem; font-weight: 600; color: var(--titanium); }
+        .card-desc { font-size: 0.68rem; color: var(--ash); margin-top: 0.25rem; }
+        .glyph { font-size: 0.78rem; color: var(--slate); transition: color 0.2s ease; white-space: nowrap; margin-left: 0.75rem; }
+        .card:hover .glyph { color: var(--titanium); }
+        footer { width: 100%; margin-top: 3.5rem; border-top: 1px solid #121519; padding-top: 1.25rem; }
+        .diag-grid { display: flex; justify-content: space-between; font-size: 0.6rem; color: var(--slate); letter-spacing: 0.08em; line-height: 1.6; }
+        .diag-right { text-align: right; }
+        .copyright { margin-top: 1.75rem; text-align: center; font-size: 0.58rem; color: #2B3038; }
     </style>
 </head>
-<body class="crt">
 
-    <!-- Simulated Boot Screen -->
-    <div id="boot-screen" class="fixed inset-0 overflow-hidden">
-        <div id="boot-log" class="space-y-1"></div>
-    </div>
+<body>
+    <div id="boot-screen"><div id="boot-log"></div></div>
 
-    <!-- Main Content (Hidden until boot) -->
-    <main id="main-ui" class="hidden min-h-screen flex flex-col items-center justify-center p-6 pb-20">
-        
-        <!-- Header -->
-        <header class="w-full max-w-md mb-12 text-center">
-            <div class="relative inline-block mb-6">
-                <div class="w-20 h-20 rounded-full border-2 border-[#CCFF00] flex items-center justify-center text-2xl font-bold bg-black">
-                    { UB }
-                </div>
-                <div class="absolute -top-1 -right-1 w-4 h-4 bg-[#CCFF00] rounded-full animate-pulse"></div>
+    <main id="main-ui">
+        <header>
+            <div class="avatar-circle">
+                <span style="color: var(--slate);">&gt;</span><span style="color: var(--titanium);">ub</span>
+                <span class="status-dot"></span>
             </div>
-            
-            <h1 class="text-2xl font-bold uppercase tracking-tighter mb-2 italic">Undefined Behaviour</h1>
-            <div class="text-[10px] text-gray-500 uppercase tracking-widest flex items-center justify-center gap-2">
-                <span class="w-2 h-2 rounded-full bg-green-500"></span> 
-                System Operational: <span id="clock" class="text-gray-300">00:00:00</span>
+            <h1>undefined behaviour</h1>
+            <p class="subtitle">When the code compiles, I ride.</p>
+            <div class="telemetry-pill">
+                <span class="pulse-dot"></span>
+                <span>KASHMIR_VALLEY //</span>
+                <span id="clock" style="color: var(--titanium); font-weight: 600;">00:00:00</span>
             </div>
         </header>
 
-        <!-- ================= LINKS SECTION ================= -->
-        <div class="w-full max-w-md space-y-4">
-            
-            <!-- SECTION 1: MOTO / CHAOS -->
-            <p class="text-[10px] text-gray-600 uppercase font-bold tracking-widest ml-1 mb-2"># Execute Escape Sequence</p>
-            
-            <!-- LINK: YouTube (Moto) -->
-            <a href="https://www.youtube.com/@UndefinedBehaviourMoto" target="_blank" class="terminal-btn block w-full p-5 bg-[#0a0a0a] rounded-sm group">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="px-1.5 py-0.5 bg-[#CCFF00] text-black text-[9px] font-bold uppercase">Chaos</span>
-                            <span class="text-xs text-[#CCFF00]">/mnt/himalayas</span>
-                        </div>
-                        <h2 class="text-lg font-bold">Undefined Behaviour</h2>
-                    </div>
-                    <!-- Play Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600 group-hover:text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-            </a>
-            
-            <!-- LINK: Instagram -->
-            <!-- NOTE: Update the 'href' below if you change your handle -->
-            <a href="https://www.instagram.com/undefined.behaviour.moto/" target="_blank" class="terminal-btn block w-full p-5 bg-[#0a0a0a] rounded-sm group">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Visual Feed</span>
-                        <h2 class="text-lg font-bold">@undefined.behaviour</h2>
-                    </div>
-                    <!-- Camera Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600 group-hover:text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z" />
-                    </svg>
-                </div>
-            </a>
+        <div class="links-stack">
+            <div class="section-label"><span>/* 0x01: hardware_interrupt */</span><span>350cc_asmr</span></div>
 
-            <!-- SECTION 2: CODE / LOGIC -->
-            <p class="text-[10px] text-gray-600 uppercase font-bold tracking-widest ml-1 pt-4 mb-2"># Maintain System Logic</p>
-
-            <!-- LINK: Return Zero (YouTube) -->
-            <a href="https://www.youtube.com/@ReturnZeroDev" target="_blank" class="terminal-btn block w-full p-5 bg-[#0a0a0a] rounded-sm group">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <div class="flex items-center gap-2 mb-1">
-                            <span class="px-1.5 py-0.5 border border-[#CCFF00] text-[#CCFF00] text-[9px] font-bold uppercase">Order</span>
-                            <span class="text-xs text-blue-400">~/src/mastery</span>
-                        </div>
-                        <h2 class="text-lg font-bold">Return Zero</h2>
-                    </div>
-                    <!-- Play Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-600 group-hover:text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                </div>
-            </a>
-
-            <!-- LINK: GitHub -->
-            <a href="https://github.com/ReturnZeroDev" target="_blank" class="terminal-btn block w-full p-5 bg-[#0a0a0a] rounded-sm group">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Repository Archive</span>
-                        <h2 class="text-lg font-bold">Architectural Specs</h2>
-                    </div>
-                    <!-- Code Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700 group-hover:text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-                    </svg>
-                </div>
-            </a>
-
-            <!-- LINK: Email -->
-            <a href="mailto:return.zero.dev@gmail.com" class="terminal-btn block w-full p-5 bg-[#0a0a0a] rounded-sm group">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <span class="text-[10px] text-gray-500 uppercase font-bold block mb-1">Network Socket</span>
-                        <h2 class="text-lg font-bold">Direct Input</h2>
-                    </div>
-                    <!-- Mail Icon -->
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gray-700 group-hover:text-[#CCFF00]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                    </svg>
-                </div>
-            </a>
-
-        </div>
-        <!-- ============================================== -->
-
-        <!-- Footer Diagnostics -->
-        <footer class="mt-16 w-full max-w-md">
-            <div class="grid grid-cols-2 gap-4 border-t border-gray-900 pt-6 text-[9px] uppercase tracking-widest text-gray-600">
+            <a href="https://www.youtube.com/@UndefinedBehaviourMoto" target="_blank" rel="noopener noreferrer" class="card">
                 <div>
-                    [ TARGET: TIER-1_2026 ]<br>
-                    [ STATUS: COMPILING... ]
+                    <div class="card-meta"><span class="badge-solid">MOTO ASMR</span><span class="path-hint">/dev/dark_matter</span></div>
+                    <div class="card-title">undefined behaviour</div>
+                    <div class="card-desc">32-bit float exhaust + binaural wind</div>
                 </div>
-                <div class="text-right">
-                    [ KASHMIR, IN ]<br>
-                    [ v2.0-STABLE ]
-                </div>
-            </div>
-            <div class="mt-8 text-center text-[8px] text-gray-800">
-                &copy; 2026 Return Zero Systems. All rights reserved.
-            </div>
-        </footer>
+                <span class="glyph">&gt;ub</span>
+            </a>
 
+            <a href="https://www.instagram.com/undefined.behaviour.moto/" target="_blank" rel="noopener noreferrer" class="card">
+                <div>
+                    <span class="micro-label">telemetry_frames</span>
+                    <div class="card-title-sm">@undefined.behaviour.moto</div>
+                </div>
+                <span class="glyph">[cam]</span>
+            </a>
+
+            <div class="section-label"><span>/* 0x00: parent_process */</span><span>unix_bsd_linux</span></div>
+
+            <a href="https://www.youtube.com/@ReturnZeroDev" target="_blank" rel="noopener noreferrer" class="card">
+                <div>
+                    <div class="card-meta"><span class="badge-outline">SYSTEMS &amp; C</span><span class="path-hint">man 1 return_zero</span></div>
+                    <div class="card-title">return zero</div>
+                    <div class="card-desc">Low-level C, Unix, Linux &amp; BSD internals</div>
+                </div>
+                <span class="glyph">-&gt; 0;</span>
+            </a>
+
+            <a href="https://github.com/ReturnZeroDev" target="_blank" rel="noopener noreferrer" class="card">
+                <div>
+                    <span class="micro-label">source_archive</span>
+                    <div class="card-title-sm">https://github.com</div>
+                </div>
+                <span class="glyph">{src}</span>
+            </a>
+
+            <a href="mailto:return.zero.dev@gmail.com" class="card">
+                <div>
+                    <span class="micro-label">ipc_socket</span>
+                    <div class="card-title-sm">return.zero.dev@gmail.com</div>
+                </div>
+                <span class="glyph">[msg]</span>
+            </a>
+        </div>
+
+        <footer>
+            <div class="diag-grid">
+                <div>[ UNIT: RE CLASSIC 350 ]<br>[ KERNEL: v2.0-dark-matter ]</div>
+                <div class="diag-right">[ LOC: KASHMIR, IN ]<br>[ EXIT: return 0; ]</div>
+            </div>
+            <div class="copyright">&copy; 2026 return zero // undefined behaviour</div>
+        </footer>
     </main>
 
     <script>
-        // SYSTEM SECURITY: DISABLE RIGHT CLICK & INSPECT
-        document.addEventListener('contextmenu', event => event.preventDefault());
-
-        document.addEventListener('keydown', function(e) {
-            if (
-                (e.ctrlKey && e.shiftKey && e.key === 'I') || // Inspect
-                (e.ctrlKey && e.shiftKey && e.key === 'J') || // Console
-                (e.ctrlKey && e.key === 'U') || // View Source
-                e.key === 'F12' // Dev Tools
-            ) {
-                e.preventDefault();
-                console.log("%c⚠️ SYSTEM ALERT: SOURCE CODE ENCRYPTED", "color: #CCFF00; font-family: monospace; font-size: 20px; background: #000; padding: 10px;");
-            }
-        });
-
-        // Boot Sequence Simulation
         const bootLog = document.getElementById('boot-log');
+        const mainUi = document.getElementById('main-ui');
+        const bootScreen = document.getElementById('boot-screen');
         const lines = [
-            "INIT: Version 2.0.0-PROD loading...",
-            "CHECKING: kernel_integrity... OK",
-            "MOUNTING: /dev/dark_matter... SUCCESS",
-            "LOADING: c++_runtime_library... OK",
-            "CONNECTING: high_altitude_uplink... OK [KASHMIR]",
-            "SEARCHING: escape_sequence... FOUND",
-            "WARNING: Undefined behaviour detected in moto.chaos",
-            "OPTIMIZING: system_architect_workload...",
-            "SUCCESS: Boot sequence complete.",
-            "ENTERING: user_interface..."
+            { ts: "[    0.000000]", msg: "kernel: kashmir-valley v2.0-dark-matter (350cc)", hi: false },
+            { ts: "[    0.002048]", msg: "memory: virtual_mapping initialized [0xCAFEBABE]", hi: false },
+            { ts: "[    0.004096]", msg: "audio:  32-bit float exhaust + binaural wind", hi: false },
+            { ts: "[    0.006144]", msg: "parent: return zero (@ReturnZeroDev) [PID 1]", hi: false },
+            { ts: "[    0.008192]", msg: "status: WARNING — undefined behaviour detected", hi: true },
+            { ts: "[    0.010240]", msg: "exec:   -> return 0;", hi: true }
         ];
-
-        let lineIndex = 0;
-        function addBootLine() {
-            if (lineIndex < lines.length) {
-                const line = document.createElement('div');
-                line.className = 'boot-line text-green-500';
-                line.textContent = `> ${lines[lineIndex]}`;
-                bootLog.appendChild(line);
-                lineIndex++;
-                setTimeout(addBootLine, Math.random() * 200 + 50);
+        let idx = 0;
+        function runBoot() {
+            if (idx < lines.length) {
+                const item = lines[idx];
+                const div = document.createElement('div');
+                div.className = 'boot-line';
+                div.innerHTML = `<span style="color:#4A5058">${item.ts}</span> <span style="color:${item.hi ? '#D0D7DE;font-weight:600' : '#7D8590'}">${item.msg}</span>`;
+                bootLog.appendChild(div);
+                idx++;
+                setTimeout(runBoot, 110);
             } else {
                 setTimeout(() => {
-                    document.getElementById('boot-screen').style.opacity = '0';
-                    document.getElementById('boot-screen').style.transition = 'opacity 0.5s';
-                    setTimeout(() => {
-                        document.getElementById('boot-screen').style.display = 'none';
-                        document.getElementById('main-ui').classList.remove('hidden');
-                    }, 500);
-                }, 800);
+                    bootScreen.style.opacity = '0';
+                    setTimeout(() => { bootScreen.style.display = 'none'; mainUi.style.display = 'flex'; }, 400);
+                }, 450);
             }
         }
-
-        // Live Clock
         function updateClock() {
-            const now = new Date();
-            const time = now.toTimeString().split(' ')[0];
-            document.getElementById('clock').textContent = time;
+            document.getElementById('clock').textContent = new Date().toTimeString().slice(0, 8);
         }
-
-        window.onload = () => {
-            addBootLine();
-            setInterval(updateClock, 1000);
-            updateClock();
-        };
+        window.addEventListener('DOMContentLoaded', () => { updateClock(); setInterval(updateClock, 1000); runBoot(); });
     </script>
 </body>
 </html>
